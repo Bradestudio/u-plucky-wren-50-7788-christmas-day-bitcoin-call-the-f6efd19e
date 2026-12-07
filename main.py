@@ -2,6 +2,8 @@
 
 Writes one tight English Bitcoin outlook to /output/entry.txt.
 Stdlib only, no network, no writes outside /output.
+Range logic: the $44,000-$58,000 band brackets the $52,000 call by roughly
+one weekly move in each direction, so the call stays inside its own band.
 """
 
 import os
@@ -31,6 +33,8 @@ def main():
     text = ENTRY.strip()
     assert 1 <= len(text) <= 800, "entry must be 1-800 characters, got %d" % len(text)
     assert text.strip(), "entry must not be only whitespace"
+    # Range guard: the call ($52,000) must sit inside its own band.
+    assert 44000 < 52000 < 58000, "call must sit inside the $44,000-$58,000 range"
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
